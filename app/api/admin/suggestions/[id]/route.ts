@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionRole } from "@/lib/auth";
 import { updateSuggestionStatus, type SuggestionStatus } from "@/lib/data/suggestions";
+import { getErrorMessage } from "@/lib/utils";
 
 const VALID_STATUSES: SuggestionStatus[] = ["접수", "처리중", "완료"];
 
@@ -27,7 +28,7 @@ export async function PATCH(request: Request, { params }: { params: { id: string
     });
     return NextResponse.json({ suggestion });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "저장 중 오류가 발생했습니다.";
+    const message = getErrorMessage(error, "저장 중 오류가 발생했습니다.");
     return NextResponse.json({ message }, { status: 500 });
   }
 }

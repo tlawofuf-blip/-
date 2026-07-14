@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionRole } from "@/lib/auth";
 import { createSuggestion } from "@/lib/data/suggestions";
+import { getErrorMessage } from "@/lib/utils";
 
 export async function POST(request: Request) {
   if (getSessionRole() !== "manager") {
@@ -22,7 +23,7 @@ export async function POST(request: Request) {
     const suggestion = await createSuggestion({ authorName: authorName.trim(), content: content.trim() });
     return NextResponse.json({ suggestion }, { status: 201 });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "건의사항 등록 중 오류가 발생했습니다.";
+    const message = getErrorMessage(error, "건의사항 등록 중 오류가 발생했습니다.");
     return NextResponse.json({ message }, { status: 500 });
   }
 }

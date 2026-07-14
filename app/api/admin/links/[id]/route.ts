@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSessionRole } from "@/lib/auth";
 import { deleteLink, getLink, updateLink } from "@/lib/data/links";
 import { uploadImage } from "@/lib/data/storage";
+import { getErrorMessage } from "@/lib/utils";
 
 const LINK_THUMBNAIL_BUCKET = "link-thumbnails";
 
@@ -45,7 +46,7 @@ export async function PATCH(request: Request, { params }: { params: { id: string
     });
     return NextResponse.json({ link });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "링크 수정 중 오류가 발생했습니다.";
+    const message = getErrorMessage(error, "링크 수정 중 오류가 발생했습니다.");
     return NextResponse.json({ message }, { status: 500 });
   }
 }

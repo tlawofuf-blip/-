@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSessionRole } from "@/lib/auth";
 import { createNotice, listNotices } from "@/lib/data/notices";
 import { uploadImage } from "@/lib/data/storage";
+import { getErrorMessage } from "@/lib/utils";
 
 const NOTICE_IMAGE_BUCKET = "notice-images";
 
@@ -50,7 +51,7 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ notice }, { status: 201 });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "공지 등록 중 오류가 발생했습니다.";
+    const message = getErrorMessage(error, "공지 등록 중 오류가 발생했습니다.");
     return NextResponse.json({ message }, { status: 500 });
   }
 }

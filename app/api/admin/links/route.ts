@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getSessionRole } from "@/lib/auth";
 import { createLink } from "@/lib/data/links";
 import { uploadImage } from "@/lib/data/storage";
+import { getErrorMessage } from "@/lib/utils";
 
 const LINK_THUMBNAIL_BUCKET = "link-thumbnails";
 
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
     });
     return NextResponse.json({ link }, { status: 201 });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "링크 등록 중 오류가 발생했습니다.";
+    const message = getErrorMessage(error, "링크 등록 중 오류가 발생했습니다.");
     return NextResponse.json({ message }, { status: 500 });
   }
 }
