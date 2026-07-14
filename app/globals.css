@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 디자인 토큰 (CSS 변수) — tailwind.config.ts / lib/theme/tokens.ts 값과 항상 동일하게 유지 */
+:root {
+  --color-bg: #ffffff;
+  --color-ink: #373637;
+  --color-primary: #971e2b;
+  --color-primary-soft: #f5e8ea;
+  --color-memo-amber: #e6a23c;
+  --color-memo-green: #4ca771;
+  --color-memo-blue: #4a82d8;
+  --color-memo-red: #d86a5e;
+  --color-memo-gray: #b5b0a6;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Malgun Gothic",
+    sans-serif;
+}
